@@ -66,5 +66,16 @@ await solicitar('tools/call', {
   arguments: { path: 'datos' },
 });
 
+// Actividad C: 3 solicitudes adicionales antes del cierre.
+await solicitar('tools/call', {
+  name: 'read_text_file',
+  arguments: { path: 'datos/calificaciones.csv' },
+});
+await solicitar('tools/call', {
+  name: 'read_text_file',
+  arguments: { path: 'C:/Windows/win.ini' },
+});
+await solicitar('herramientas/inventada', {});
+
 // 5. Al cerrar la entrada del servidor, este termina.
 servidor.stdin.end();
